@@ -234,6 +234,65 @@ body.embed header{display:none}
    colors would go muddy — repaint the icon as a light line drawing */
 .seg-btn.on{--i-f1:rgba(255,255,255,.24);--i-f2:rgba(255,255,255,.40);
             --i-ln:#fdfaf5;--i-ac:#c8e0cf}
+
+/* ── ?focus=lab: the calculator on one screen for the Chapter 2 deck (no scrolling, ledger palette).
+   Nothing is removed: inputs become tabs, the results share one tabbed panel, and the disclaimer,
+   sources and methodology open as pop-ups. Same pattern as the Carbon Footprint Calculator (Ch 11). ── */
+html.focus,body.focus{height:100%;overflow:hidden}
+body.focus{background:#fffcf3}
+body.focus header{display:none}
+body.focus .wrap{max-width:none;height:100vh;padding:.55rem .7rem .6rem;display:flex;flex-direction:column;align-items:stretch;gap:.5rem}
+.fx-bar{flex:none;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.fx-spacer{flex:1}
+.fx-tab,.fx-pill{display:inline-flex;align-items:center;gap:.35rem;font:700 .76rem system-ui,sans-serif;color:#3d3829;background:#fff;
+  border:1px solid rgba(38,35,29,.22);border-radius:999px;padding:.38rem .85rem;cursor:pointer}
+.fx-tab:hover,.fx-pill:hover{border-color:#2f5d4a;color:#2f5d4a}
+.fx-tab.on{background:#2f5d4a;border-color:#2f5d4a;color:#fff}
+.fx-tab .ico{width:1em;height:1em}
+.fx-pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.fx-lbl{font:800 .6rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a2f;margin-right:.1rem}
+.fx-main{flex:1;min-height:0;display:grid;grid-template-columns:clamp(270px,29vw,350px) minmax(0,1fr);gap:.6rem}
+.fx-in{display:flex;flex-direction:column;gap:.45rem;min-height:0}
+.fx-in .panel{flex:1;min-height:0;overflow:auto;border-radius:8px}
+body.focus .fx-in .ph{display:none}
+body.focus .fx-in .panel-body-wrap{max-height:none!important;overflow:visible}
+.fx-note{flex:none;font:italic .68rem system-ui,sans-serif;color:#7a7260;line-height:1.45}
+.fx-out{display:flex;flex-direction:column;gap:.45rem;min-height:0;min-width:0}
+body.focus .total{padding:.6rem 1rem;flex-direction:row;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+body.focus .t-num{font-size:1.9rem}
+body.focus .t-sub{display:none}
+body.focus .t-pills{margin:0}
+body.focus .insight{padding:.4rem .8rem;font-size:.73rem;line-height:1.45}
+body.focus .cards{gap:.45rem}
+body.focus .card{padding:.45rem .7rem}
+body.focus .card-ico{margin-bottom:.1rem}
+body.focus .card-val{font-size:1.1rem}
+.fx-out > .panel{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:8px}
+body.focus .fx-out > .panel > .ph{display:none}
+body.focus .fx-out > .panel > .pb{flex:1;min-height:0;display:flex;flex-direction:column;padding:.5rem .8rem .55rem}
+body.focus .chart-tabs{flex:none;margin-bottom:.4rem}
+body.focus .cview.on{flex:1;min-height:0;display:flex;flex-direction:column}
+body.focus .cview .chart-wrap{flex:1;min-height:0;height:auto}
+body.focus #cv-range > p,body.focus #cv-range > div:last-child,body.focus #range-detail{display:none!important}
+body.focus #cv-range > div[style*="height:340px"]{flex:1;min-height:0;height:auto!important}
+body.focus #cv-harm,body.focus #cv-items{overflow:hidden}
+body.focus .fx-vin{transform-origin:top left}
+body.focus #harm-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+body.focus .harm-card{padding:.5rem .6rem}
+body.focus .table-scroll{overflow:visible;max-height:none}
+body.focus #cv-harm .harm-tabs{flex:none}
+body.focus .bk-table td{padding:.4rem .7rem;font-size:.76rem} body.focus .bk-table th{padding:.4rem .7rem}
+.fx-pop{position:fixed;inset:0;z-index:200;background:rgba(29,27,22,.45);display:flex;align-items:center;justify-content:center;padding:1rem}
+.fx-pop[hidden]{display:none}
+.fx-popcard{position:relative;background:#fffcf3;color:#26231d;border:1px solid rgba(38,35,29,.22);outline:1px solid rgba(138,106,47,.5);outline-offset:-6px;
+  border-radius:10px;width:min(900px,94vw);max-height:88vh;overflow:auto;padding:1.2rem 1.5rem 1.3rem;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.fx-popcard h3{font:900 1.15rem Georgia,serif;margin-bottom:.6rem}
+.fx-popcard p.fx-p{font:400 .86rem/1.6 system-ui,sans-serif;color:#3d3829;margin-bottom:.6rem}
+.fx-popcard .disclaimer{margin-bottom:.8rem}
+.fx-popcard .panel{border:0;background:transparent;margin-top:.6rem} .fx-popcard .ph{display:none} .fx-popcard .pb{padding:0}
+.fx-popcard .hview{display:none} .fx-popcard .hview.on,.fx-popcard [id^="mv-"].on{display:block}
+.fx-x{position:absolute;top:.55rem;right:.65rem;width:2rem;height:2rem;border:0;border-radius:50%;background:rgba(38,35,29,.07);font-size:1.3rem;line-height:1;cursor:pointer;color:#26231d}
+.fx-x:hover{background:rgba(38,35,29,.14)}
 </style>
 </head>
 <body>
@@ -521,7 +580,9 @@ body.embed header{display:none}
 <path d="M9.4 19.4h5.2M10.2 21.3h3.6" fill="none" stroke="var(--i-ln,#a8642a)"/>
 </g></symbol>
 </defs></svg>
-<script>if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');</script>
+<script>var FOCUS=new URLSearchParams(location.search).get('focus')==='lab';
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+if(FOCUS){ document.body.classList.add('focus'); document.documentElement.classList.add('focus'); }</script>
 
 <header>
   <div class="hdr">
@@ -1738,9 +1799,66 @@ function drawSensitivityRange() {
 let rzTimer;
 window.addEventListener('resize',()=>{ clearTimeout(rzTimer); rzTimer=setTimeout(go,150); });
 document.addEventListener('DOMContentLoaded',()=>{
+  if(FOCUS) focusSetup();
   go();
-  initPanels();
+  if(!FOCUS) initPanels(); else requestAnimationFrame(go);
 });
+
+/* ?focus=lab: inputs become tabs, results one tabbed panel, disclaimer/sources/methodology pop-ups */
+function focusSetup(){
+  const wrap=document.querySelector('.wrap'), ctrl=wrap.querySelector('.ctrl-col'), out=wrap.querySelector('.out-col');
+  const ins=[...ctrl.querySelectorAll(':scope > .panel')], outs=[...out.querySelectorAll(':scope > .panel')];
+  const [chartP, harmP, itemsP, srcP, methP]=outs;
+  const disc=wrap.querySelector('.disclaimer');
+  const I='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor"/></svg>';
+  const B='<svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h6"/></svg>';
+  const R='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>';
+  const bar=document.createElement('div'); bar.className='fx-bar';
+  bar.innerHTML='<span class="fx-lbl">Your day</span>'+ins.map((p,i)=>'<button class="fx-tab'+(i?'':' on')+'" type="button" data-in="'+i+'">'
+      +p.querySelector('.ph-icon').innerHTML+' '+p.querySelector('.ph-title').textContent.replace(' & Diet','').replace(' Choices','')+'</button>').join('')
+    +'<span class="fx-spacer"></span><button class="fx-pill" type="button" data-reset>'+R+'Reset</button>'
+    +'<button class="fx-pill" type="button" data-fx="how">'+I+'How to use</button><button class="fx-pill" type="button" data-fx="src">'+B+'Sources &amp; method</button>';
+  ins.forEach((p,i)=>{ p.style.display=i?'none':''; });
+  const inCol=document.createElement('div'); inCol.className='fx-in'; inCol.append(...ins);
+  inCol.insertAdjacentHTML('beforeend','<div class="fx-note">For educational purposes only: estimates, not exact values. See Sources &amp; method.</div>');
+  /* the harm breakdown and the line items become two more views in the results panel */
+  const tabs=chartP.querySelector('.chart-tabs'), pb=chartP.querySelector('.pb');
+  tabs.insertAdjacentHTML('beforeend','<button class="ctab" onclick="switchTab(\'harm\',this)">Types of Harm</button><button class="ctab" onclick="switchTab(\'items\',this)">Line Items</button>');
+  const vh=document.createElement('div'); vh.className='cview'; vh.id='cv-harm'; vh.append(...harmP.querySelector('.pb').children);
+  const vi=document.createElement('div'); vi.className='cview'; vi.id='cv-items'; vi.append(itemsP.querySelector('.table-scroll'));
+  pb.append(vh, vi);
+  /* the two text-heavy views scale down (never scroll) when their content is taller than the panel */
+  [vh, vi].forEach(v=>{ const inner=document.createElement('div'); inner.className='fx-vin'; inner.append(...v.children); v.append(inner);
+    const fit=()=>{ if(!v.classList.contains('on')) return; inner.style.zoom=1; const need=inner.scrollHeight, have=v.clientHeight;
+      const z=(have && need>have) ? Math.max(.5,(have-2)/need) : 1; inner.style.zoom=z.toFixed(3);
+      /* on a very small screen, scroll the panel rather than clip it */
+      v.style.overflowY = (need*z > have+2) ? 'auto' : 'hidden'; };
+    new ResizeObserver(fit).observe(v);
+    new MutationObserver(recs=>{ if(recs.some(r=>r.target!==inner)) requestAnimationFrame(fit); }).observe(inner,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+    v.__fit=fit; });
+  const _sw=window.switchTab; window.switchTab=function(n,b){ _sw(n,b); requestAnimationFrame(()=>{ vh.__fit(); vi.__fit(); }); };
+  const meth=itemsP.querySelector('.meth');
+  out.className='fx-out'; out.replaceChildren(...[...out.children].filter(e=>e!==harmP && e!==itemsP && e!==srcP && e!==methP));
+  const main=document.createElement('div'); main.className='fx-main'; main.append(inCol, out);
+  const pop=(id,t)=>{ const d=document.createElement('div'); d.className='fx-pop'; d.dataset.pop=id; d.hidden=true;
+    d.innerHTML='<div class="fx-popcard" role="dialog" aria-label="'+t+'"><button class="fx-x" type="button" aria-label="Close">&times;</button><h3>'+t+'</h3></div>'; return d; };
+  const how=pop('how','How to use');
+  how.firstChild.insertAdjacentHTML('beforeend','<p class="fx-p">Build your day one category at a time with the tabs at the top left (Transportation, Food, Energy, Consumer). The total, the four category cards and the charts update as you go.</p>'
+    +'<p class="fx-p">Switch the results panel between <b>By Category</b>, <b>Composition</b>, <b>Sensitivity Analysis</b> (low, central and high estimates), <b>Types of Harm</b> and <b>Line Items</b>.</p>');
+  const src=pop('src','Sources and methodology');
+  src.firstChild.append(disc); if(meth) src.firstChild.append(meth); src.firstChild.append(srcP, methP);
+  wrap.replaceChildren(bar, main, how, src);
+  bar.addEventListener('click',e=>{
+    if(e.target.closest('[data-reset]')){ resetAll(); return; }
+    const t=e.target.closest('[data-in]'); if(!t) return;
+    bar.querySelectorAll('.fx-tab').forEach(x=>x.classList.toggle('on',x===t)); ins.forEach((p,i)=>{ p.style.display=(i===+t.dataset.in)?'':'none'; });
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-fx]'); if(b){ document.querySelector('.fx-pop[data-pop="'+b.dataset.fx+'"]').hidden=false; return; }
+    if(e.target.closest('.fx-x') || e.target.classList.contains('fx-pop')) e.target.closest('.fx-pop').hidden=true;
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.fx-pop').forEach(p=>p.hidden=true); });
+}
 
 // ═══════════════════════════════════════════════
 // COLLAPSIBLE PANELS

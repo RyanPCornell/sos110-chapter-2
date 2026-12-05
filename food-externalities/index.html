@@ -627,6 +627,34 @@
   .tab .fxi { width: 16px; height: 16px; vertical-align: -0.2em; margin-right: 0.3em; }
   .toggle-label .fxi { width: 15px; height: 15px; vertical-align: -0.2em; margin-right: 0.28em; }
   .insight-line .fxi { width: 17px; height: 17px; vertical-align: -0.22em; margin-right: 0.2em; }
+
+  /* ── ?focus=lab: the whole tool on one screen for the Chapter 2 deck (no scrolling; nothing removed).
+     The page fills the frame; the chart takes whatever height is left; the controls column scales
+     itself down only if it would otherwise overflow. Ledger palette to match the deck. ── */
+  html.focus, body.focus { height: 100%; overflow: hidden; }
+  body.focus { background: #fffcf3; --bg:#fffcf3; --surface:#fbf6ea; --border:#e4dac4; --green-dark:#2f5d4a; }
+  body.focus header { display: none; }
+  body.focus .main { height: 100vh; min-height: 0; grid-template-columns: clamp(250px, 27vw, 330px) minmax(0, 1fr); }
+  body.focus .sidebar { overflow: hidden; padding: 0; background: #fbf8ef; }
+  body.focus .fx-sbin { padding: 12px 14px 10px; transform-origin: top left; }
+  body.focus .section-label { margin: 10px 0 7px; }
+  body.focus .section-label:first-child { margin-top: 0; }
+  body.focus .control-card { padding: 9px 12px; margin-bottom: 7px; border-radius: 9px; }
+  body.focus .control-header { margin-bottom: 6px; }
+  body.focus .ext-meter, body.focus .pigou-meter, body.focus .tax-rev-card { margin-top: 8px; }
+  body.focus .legend { margin-top: 10px; }
+  body.focus .chart-area { height: 100vh; min-height: 0; overflow: hidden; padding: 12px 18px 12px; gap: 9px; }
+  body.focus .chart-title { font-size: 1.22rem; }
+  body.focus .chart-subtitle { font-size: .76rem; }
+  body.focus .stats-row { gap: 9px; }
+  body.focus .stat-card { padding: 8px 12px; }
+  body.focus .stat-label { margin-bottom: 3px; }
+  body.focus .stat-value { font-size: 1.3rem; }
+  body.focus .chart-wrapper { flex: 1 1 0; min-height: 150px; height: auto !important; padding: 10px 12px 6px; }
+  body.focus .info-box { flex: none; font-size: .76rem; line-height: 1.45; padding: 8px 12px; }
+  body.focus #policy-panel .control-card { margin-bottom: 0; }
+  body.focus #pigou-hint { font-size: .72rem !important; line-height: 1.4 !important; margin-top: 6px !important; }
+  body.focus .toggle-row { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -736,7 +764,10 @@
   <path d="M13.4 28.6h5.2" fill="none" stroke="#a06418" stroke-width="1.7" stroke-linecap="round"/>
 </g></symbol>
 </defs></svg>
-<script>if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');</script>
+<script>(function(){ var q=new URLSearchParams(location.search);
+  if(q.has('embed')) document.body.classList.add('embed');
+  if(q.get('focus')==='lab'){ document.body.classList.add('focus'); document.documentElement.classList.add('focus'); }
+})();</script>
 
 <header>
   <div class="leaf"><svg class="fxi" aria-hidden="true"><use href="#fx-leaf"/></svg></div>
@@ -1444,6 +1475,26 @@
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
+
+    // ?focus=lab: shrink the controls column (only if needed) so the tool never scrolls
+    if (document.body.classList.contains('focus')) {
+      const sb = document.querySelector('.sidebar');
+      const inner = document.createElement('div'); inner.className = 'fx-sbin';
+      while (sb.firstChild) inner.appendChild(sb.firstChild);
+      sb.appendChild(inner);
+      let busy = false;
+      const fitSide = () => {
+        if (busy) return; busy = true;
+        inner.style.zoom = 1;
+        const need = inner.scrollHeight, have = sb.clientHeight;
+        inner.style.zoom = need > have ? Math.max(0.55, (have - 2) / need).toFixed(3) : 1;
+        busy = false;
+      };
+      new ResizeObserver(fitSide).observe(sb);
+      new MutationObserver(recs => { if (recs.some(r => r.target !== inner)) requestAnimationFrame(fitSide); }).observe(inner, { attributes: true, attributeFilter: ['style', 'class'], subtree: true, childList: true });
+      document.fonts && document.fonts.ready.then(fitSide);
+      fitSide();
+    }
   });
 </script>
 </body>
